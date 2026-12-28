@@ -1,0 +1,18 @@
+[package]
+name = "hintleaf"
+version = "0.0.1"
+description = "Context-aware keyboard shortcut reference. Gesture engine and offline profile viewer."
+license = "MIT"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+members = ["preview"]
+resolver = "3"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
+panic = "abort"

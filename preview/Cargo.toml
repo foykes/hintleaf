@@ -1,0 +1,12 @@
+[package]
+name = "hintleaf-preview"
+version = "0.0.1"
+license = "MIT"
+publish = false
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+hintleaf = { path = ".." }

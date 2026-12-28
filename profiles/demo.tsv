@@ -1,0 +1,61 @@
+app	group	title	mac	windows	linux
+photoshop	Файл	Создать документ	Cmd+N	Ctrl+N	-
+photoshop	Файл	Открыть файл	Cmd+O	Ctrl+O	-
+photoshop	Файл	Сохранить	Cmd+S	Ctrl+S	-
+photoshop	Файл	Сохранить как…	Shift+Cmd+S	Ctrl+Shift+S	-
+photoshop	Слои	Новый слой	Shift+Cmd+N	Ctrl+Shift+N	-
+photoshop	Слои	Слой через копирование	Cmd+J	Ctrl+J	-
+photoshop	Слои	Сгруппировать слои	Cmd+G	Ctrl+G	-
+photoshop	Слои	Объединить слои	Cmd+E	Ctrl+E	-
+photoshop	Коррекция	Уровни	Cmd+L	Ctrl+L	-
+photoshop	Коррекция	Кривые	Cmd+M	Ctrl+M	-
+photoshop	Коррекция	Цветовой тон и насыщенность	Cmd+U	Ctrl+U	-
+photoshop	Коррекция	Обесцветить	Shift+Cmd+U	Ctrl+Shift+U	-
+photoshop	Правка	Отменить действие	Cmd+Z	Ctrl+Z	-
+photoshop	Правка	Вырезать	Cmd+X	Ctrl+X	-
+photoshop	Правка	Вставить	Cmd+V	Ctrl+V	-
+photoshop	Правка	Свободная трансформация	Cmd+T	Ctrl+T	-
+photoshop	Выделение	Выделить всё	Cmd+A	Ctrl+A	-
+photoshop	Выделение	Снять выделение	Cmd+D	Ctrl+D	-
+photoshop	Выделение	Инвертировать выделение	Shift+Cmd+I	Ctrl+Shift+I	-
+photoshop	Выделение	Вернуть выделение	Shift+Cmd+D	Ctrl+Shift+D	-
+photoshop	Инструменты	Перемещение	V	V	-
+photoshop	Инструменты	Кисть	B	B	-
+photoshop	Инструменты	Ластик	E	E	-
+photoshop	Инструменты	Масштаб	Z	Z	-
+finder	Файл	Новое окно	Cmd+N	-	-
+finder	Файл	Новая папка	Shift+Cmd+N	-	-
+finder	Файл	Дублировать	Cmd+D	-	-
+finder	Файл	Свойства	Cmd+I	-	-
+finder	Вид	Значки	Cmd+1	-	-
+finder	Вид	Список	Cmd+2	-	-
+finder	Вид	Колонки	Cmd+3	-	-
+finder	Вид	Галерея	Cmd+4	-	-
+finder	Переход	Приложения	Shift+Cmd+A	-	-
+finder	Переход	Домашняя папка	Shift+Cmd+H	-	-
+finder	Переход	Загрузки	Option+Cmd+L	-	-
+finder	Переход	Перейти к папке	Shift+Cmd+G	-	-
+firefox	Вкладки	Новая вкладка	Cmd+T	Ctrl+T	Ctrl+T
+firefox	Вкладки	Закрыть вкладку	Cmd+W	Ctrl+W	Ctrl+W
+firefox	Вкладки	Вернуть закрытую вкладку	Shift+Cmd+T	Ctrl+Shift+T	Ctrl+Shift+T
+firefox	Вкладки	Новое окно	Cmd+N	Ctrl+N	Ctrl+N
+firefox	Страница	Обновить	Cmd+R	Ctrl+R	Ctrl+R
+firefox	Страница	Найти на странице	Cmd+F	Ctrl+F	Ctrl+F
+firefox	Страница	Печать	Cmd+P	Ctrl+P	Ctrl+P
+firefox	Страница	Сохранить страницу	Cmd+S	Ctrl+S	Ctrl+S
+firefox	Навигация	Адресная строка	Cmd+L	Ctrl+L	Ctrl+L
+firefox	Навигация	Добавить в закладки	Cmd+D	Ctrl+D	Ctrl+D
+firefox	Навигация	Приватное окно	Shift+Cmd+P	Ctrl+Shift+P	Ctrl+Shift+P
+firefox	Навигация	Исходный масштаб	Cmd+0	Ctrl+0	Ctrl+0
+vscode	Файлы	Быстрый переход	Cmd+P	Ctrl+P	Ctrl+P
+vscode	Файлы	Новый файл	Cmd+N	Ctrl+N	Ctrl+N
+vscode	Файлы	Сохранить	Cmd+S	Ctrl+S	Ctrl+S
+vscode	Файлы	Закрыть редактор	Cmd+W	Ctrl+W	Ctrl+W
+vscode	Редактор	Палитра команд	Shift+Cmd+P	Ctrl+Shift+P	Ctrl+Shift+P
+vscode	Редактор	Боковая панель	Cmd+B	Ctrl+B	Ctrl+B
+vscode	Редактор	Панель проблем	Shift+Cmd+M	Ctrl+Shift+M	Ctrl+Shift+M
+vscode	Редактор	Режим Zen	Cmd+K Z	Ctrl+K Z	Ctrl+K Z
+vscode	Поиск	Найти в файле	Cmd+F	Ctrl+F	Ctrl+F
+vscode	Поиск	Найти в проекте	Shift+Cmd+F	Ctrl+Shift+F	Ctrl+Shift+F
+vscode	Поиск	Перейти к строке	Ctrl+G	Ctrl+G	Ctrl+G
+vscode	Поиск	Определение	F12	F12	F12
