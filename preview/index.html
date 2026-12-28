@@ -101,7 +101,7 @@ footer{padding:14px 26px;gap:10px;border-top:1px solid var(--line);background:va
 const rows=__DATA__;
 const $=id=>document.getElementById(id);
 const app=$("app"), os=$("os"), search=$("search"), hold=$("hold");
-const apps={photoshop:"Adobe Photoshop",finder:"Finder",firefox:"Firefox",vscode:"Visual Studio Code"};
+const apps={vscode:"Visual Studio Code",telegram:"Telegram for macOS",figma:"Figma Design",codex:"Codex",finder:"Finder",firefox:"Firefox",photoshop:"Adobe Photoshop"};
 const paths={
   layer:'M3 8l9-5 9 5-9 5z M3 12l9 5 9-5 M3 16l9 5 9-5',
   file:'M6 3h8l5 5v13H6z M14 3v6h5 M9 13h7 M9 17h5',
@@ -111,15 +111,25 @@ const paths={
   tools:'M4 4h6v6H4z M14 4h6v6h-6z M4 14h6v6H4z M14 14h6v6h-6z',
   folder:'M2 5h8l2 3h10v12H2z',
   browser:'M3 4h18v16H3z M3 9h18 M6 6.5h.2 M9 6.5h.2',
+  chat:'M3 4h18v13H9l-6 4z M7 9h10M7 13h6',
+  design:'M4 3v18M20 3v18M2 5h20M2 19h20M9 10h6v4H9z',
+  terminal:'M3 4h18v16H3z M7 9l3 3-3 3M13 15h4',
   code:'M7 6l-5 6 5 6m10-12 5 6-5 6M14 4l-4 16'
 };
-const icons={photoshop:"layer",finder:"folder",firefox:"browser",vscode:"code","Файл":"file","Слои":"layer","Коррекция":"adjust","Правка":"edit","Выделение":"select","Инструменты":"tools","Переход":"folder","Вкладки":"browser","Редактор":"code","Страница":"file","Файлы":"folder"};
+const icons={telegram:"chat",figma:"design",codex:"terminal",photoshop:"layer",finder:"folder",firefox:"browser",vscode:"code","Файл":"file","Слои":"layer","Коррекция":"adjust","Правка":"edit","Выделение":"select","Инструменты":"tools","Переход":"folder","Вкладки":"browser","Редактор":"code","Страница":"file","Файлы":"folder"};
 const glyph={Cmd:"⌘",Shift:"⇧",Ctrl:"⌃",Option:"⌥"};
 const macKey=(key)=>os.value==="mac" && glyph[key] || key;
 function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[icons[name]||'tools']+'"/></svg>'}
 function el(node,content,cl){const e=document.createElement(node);e.textContent=content;if(cl)e.className=cl;return e}
 function normalized(t){return t.toLowerCase().replace(/command|⌘/g,"cmd").replace(/⇧/g,"shift").replace(/option|⌥/g,"alt").replace(/control|⌃/g,"ctrl").replace(/[+\s]/g,"")}
+const notices={
+  telegram:"Для Telegram for macOS. У Telegram Desktop и Lite могут быть другие назначения.",
+  vscode:"Расширения и личные настройки могут менять сочетания.",
+  figma:"Для холста Figma Design. В режиме ввода текста сочетания меняются.",
+  codex:"Профиль настольного Codex. Команды зависят от режима приложения."
+};
 function render(brief=false){
+  document.querySelector("footer .badge + span").textContent=notices[app.value]||"Стандартные сочетания могут отличаться от твоих.";
   const grid=$("grid"), term=brief?"":normalized(search.value);
   grid.replaceChildren();
   $("title").textContent=apps[app.value];

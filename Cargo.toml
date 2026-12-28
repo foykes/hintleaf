@@ -8,7 +8,7 @@ rust-version = "1.85"
 publish = false
 
 [workspace]
-members = ["preview"]
+members = ["preview", "platform/macos-probe"]
 resolver = "3"
 
 [profile.release]

@@ -3,7 +3,9 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let args: Vec<_> = std::env::args().skip(1).collect();
     let [app, os, words @ ..] = args.as_slice() else {
-        println!("hintleaf <photoshop|finder|firefox|vscode> <mac|windows|linux> [query]");
+        println!(
+            "hintleaf <telegram|figma|vscode|codex|photoshop|finder|firefox> <mac|windows|linux> [query]"
+        );
         return if args.is_empty() {
             ExitCode::SUCCESS
         } else {

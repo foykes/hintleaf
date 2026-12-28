@@ -1,0 +1,15 @@
+[package]
+name = "hintleaf-macos-probe"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[dependencies]
+hintleaf = { path = "../.." }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["NSWorkspace", "NSRunningApplication", "libc"] }
+objc2-application-services = { version = "0.3.2", default-features = false, features = ["HIServices", "AXUIElement", "AXError", "libc"] }
+objc2-core-foundation = { version = "0.3.2", default-features = false, features = ["CFArray", "CFString", "CFNumber"] }

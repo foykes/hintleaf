@@ -10,6 +10,18 @@ with sync_playwright() as pw:
     errors = []
     p.on("pageerror", lambda e: errors.append(str(e)))
     p.goto((Path(__file__).resolve().parents[1] / "dist/Hintleaf.html").as_uri())
+    assert p.input_value("#app") == "vscode"
+    for app, key, title in [
+        ("vscode", "Cmd+K Z", "Режим Zen"),
+        ("telegram", "Cmd+K", "Быстрый поиск"),
+        ("figma", "Shift+1", "Показать весь макет"),
+        ("codex", "Cmd+J", "Нижняя панель"),
+    ]:
+        p.select_option("#app", app)
+        assert p.locator(".row").count() == 12
+        p.fill("#search", key)
+        assert title in p.inner_text("#grid")
+    p.select_option("#app", "photoshop")
     assert p.locator(".row").count() == 24 and p.locator("#hold").is_enabled()
     p.fill("#search", "⌘J")
     assert p.locator(".row").count() == 1 and "через копирование" in p.inner_text(

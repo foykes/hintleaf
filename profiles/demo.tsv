@@ -59,3 +59,39 @@ vscode	Поиск	Найти в файле	Cmd+F	Ctrl+F	Ctrl+F
 vscode	Поиск	Найти в проекте	Shift+Cmd+F	Ctrl+Shift+F	Ctrl+Shift+F
 vscode	Поиск	Перейти к строке	Ctrl+G	Ctrl+G	Ctrl+G
 vscode	Поиск	Определение	F12	F12	F12
+telegram	Поиск и аккаунты	Быстрый поиск	Cmd+K	-	-
+telegram	Поиск и аккаунты	Поиск в текущем чате	Cmd+F	-	-
+telegram	Поиск и аккаунты	Глобальный поиск	Shift+Cmd+F	-	-
+telegram	Поиск и аккаунты	Сменить аккаунт	Shift+Cmd+M	-	-
+telegram	Шрифт	Жирный	Cmd+B	-	-
+telegram	Шрифт	Курсив	Cmd+I	-	-
+telegram	Шрифт	Моноширинный	Shift+Cmd+K	-	-
+telegram	Шрифт	Зачёркнутый	Shift+Cmd+X	-	-
+telegram	Оформление	Подчеркнуть	Shift+Cmd+U	-	-
+telegram	Оформление	Добавить ссылку	Cmd+U	-	-
+telegram	Оформление	Скрыть под спойлером	Shift+Cmd+P	-	-
+telegram	Оформление	Оформить как цитату	Shift+Cmd+I	-	-
+figma	Инструменты	Прямоугольник	R	-	-
+figma	Инструменты	Эллипс	O	-	-
+figma	Инструменты	Линия	L	-	-
+figma	Инструменты	Стрелка	Shift+L	-	-
+figma	Фреймы	Инструмент «Фрейм»	F	-	-
+figma	Фреймы	Создать фрейм из выделения	Option+Cmd+G	-	-
+figma	Фреймы	Дублировать фрейм	Cmd+D	-	-
+figma	Фреймы	Разгруппировать фрейм	Shift+Cmd+G	-	-
+figma	Вид	Показать весь макет	Shift+1	-	-
+figma	Вид	Приблизить выделение	Shift+2	-	-
+figma	Вид	Пиксельный просмотр	Ctrl+P	-	-
+figma	Вид	Направляющие макета	Ctrl+G	-	-
+codex	Приложение	Меню команд	Shift+Cmd+P	-	-
+codex	Приложение	Открыть настройки	Cmd+,	-	-
+codex	Приложение	Горячие клавиши	Cmd+/	-	-
+codex	Приложение	Исходный размер шрифта	Cmd+0	-	-
+codex	Чаты	Новый чат	Cmd+N	-	-
+codex	Чаты	Новый отдельный чат	Option+Cmd+O	-	-
+codex	Чаты	Открыть боковой чат	Option+Cmd+S	-	-
+codex	Чаты	Найти в чате	Cmd+F	-	-
+codex	Панели и вкладки	Боковая панель	Cmd+B	-	-
+codex	Панели и вкладки	Нижняя панель	Cmd+J	-	-
+codex	Панели и вкладки	Терминал	Ctrl+`	-	-
+codex	Панели и вкладки	Вернуть закрытую вкладку	Shift+Cmd+T	-	-

@@ -2,15 +2,29 @@
 
 A shortcut reference for the app you're using. Hold Command on Mac, find a command, release to get back to work. A separate window supports search. Planned targets are macOS, Windows and Linux.
 
-**Current stage · 0.0.1 prototype.** The Rust gesture engine, metadata parsers, profile CLI and offline browser demo work on sample data. Native foreground detection, system shortcuts and desktop panels are still to be implemented. No installer is available. See the [implementation sequence](prompts/README.md) and [test plan](docs/QA.ru.md).
+**Current stage · 0.0.1 prototype.** Try the Rust gesture engine, profile CLI and offline browser demo. On macOS, a separate read-only diagnostic checks the foreground app and samples shortcut metadata from its menu. The system-wide gesture and desktop panel are still in development. No installer is available. See the [implementation sequence](prompts/README.md) and [test plan](docs/QA.ru.md).
 
-![Hintleaf profile viewer showing the Photoshop example in Russian](docs/preview.png)
+![Hintleaf showing the VS Code example in Russian](docs/preview.png)
 
 ## Что это за проект
 
 Открытая альтернатива CheatSheet для macOS, Windows и Linux. В быстром режиме подсказка должна показывать команды текущей программы и оставлять рабочее окно активным. В режиме поиска можно ввести название или сочетание. Для каждой команды будет видно, получена ли она из меню, личного импорта или справочного профиля.
 
-**Статус.** В этом репозитории есть работающий прототип логики и интерфейса. Он не отслеживает приложения и глобальные нажатия. Сейчас программу и ОС выбирают вручную. Планируемые механизмы различаются.
+**Что работает сейчас.** Консольный поиск и браузерная демонстрация используют справочные профили. Приложение и ОС в них выбираются вручную. На Mac отдельно можно проверить доступность настоящего системного меню. Показ окна по удержанию ⌘ пока доступен только в виде имитации в демонстрации.
+
+## Первая проверка на Mac
+
+Подготовь Telegram без выбранного диалога, пустой файл Figma Design в настольном приложении, пустое окно VS Code и новый пустой чат в приложении Codex. Нужны Rust с Cargo и инструменты разработчика Apple.
+
+```sh
+git clone https://github.com/foykes/hintleaf.git
+cd hintleaf
+./scripts/verify-macos.sh
+```
+
+Для каждой программы нажми Enter в Терминале, за 5 секунд переключись в указанное окно и дождись сигнала. Скрипт проверяет приложение и считает сочетания, не нажимая клавиш и не запрашивая названия пунктов меню. Для чтения меню нужен «Универсальный доступ». [Как дать и отозвать доступ и что означает отчёт](docs/MACOS.ru.md).
+
+## План поддержки
 
 | Среда | Вызов | Откуда появятся команды |
 | --- | --- | --- |
@@ -23,12 +37,15 @@ A shortcut reference for the app you're using. Hold Command on Mac, find a comma
 
 ## Quick start
 
-Rust 1.85.1, Cargo and the default linker for your system. No external Rust dependencies.
+Rust 1.85.1+, Cargo and the default linker for your system. The core has no external Rust dependencies. The Mac diagnostic uses Apple framework bindings.
 
 ```sh
 cargo test --locked --workspace
-cargo run --locked -- photoshop mac Cmd+J
-cargo run --locked -- photoshop windows Ctrl+J
+cargo run --locked -- telegram mac Cmd+K
+cargo run --locked -- figma mac Shift+1
+cargo run --locked -- vscode mac Shift+Cmd+P
+cargo run --locked -- codex mac Cmd+N
+cargo run --locked -- vscode windows Ctrl+P
 cargo run --locked -- firefox linux
 cargo run --locked -- vscode linux Zen
 ```
@@ -44,7 +61,7 @@ rustup target add wasm32-unknown-unknown
 python3 scripts/preview.py
 ```
 
-На Windows можно использовать `py -3 scripts/preview.py`. Открой `dist/Hintleaf.html` локально в современном браузере с JavaScript и WebAssembly. Сервер не нужен. Выбери Photoshop, введи «слой» или «Cmd+J», затем переключи ОС. Нажми и удерживай кнопку «Удерживать» 800 мс. Отпусти, чтобы скрыть панель. Для клавиатурной проверки поставь фокус на кнопку и удерживай пробел. Другая клавиша должна отменить показ. Для поиска нажми «Открыть список».
+На Windows можно использовать `py -3 scripts/preview.py`. Открой `dist/Hintleaf.html` локально в современном браузере с JavaScript и WebAssembly. Сервер не нужен. Для VS Code введи «палитра» или «Shift+Cmd+P», затем переключи ОС. Нажми и удерживай кнопку «Удерживать» 800 мс. Отпусти, чтобы скрыть панель. Для клавиатурной проверки поставь фокус на кнопку и удерживай пробел. Другая клавиша должна отменить показ. Для поиска нажми «Открыть список».
 
 ## Документация и разработка
 
@@ -59,7 +76,7 @@ python3 scripts/preview.py
 | [10 промтов](prompts/README.md) | От первого эксперимента на Mac до проверки готовности выпуска |
 | [Правила разработки](AGENTS.md) | Проверки, границы доступа и формат результата |
 
-Первый эксперимент — [задание 01](prompts/README.md). Назначение, добавленное в меню TextEdit через настройки macOS, должно появиться в ответе AX и исчезнуть после удаления. Следующий шаг — сопоставить результаты с меню Photoshop и отдельно проверить инструменты.
+В [задании 01](prompts/README.md) сравниваем видимые пункты меню Telegram, Figma Desktop, VS Code и Codex с результатами диагностики. Команды, которые доступны только внутри редактора, оставляем в профиле с отдельной пометкой.
 
 ## Contributing
 

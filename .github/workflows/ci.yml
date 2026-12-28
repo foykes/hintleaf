@@ -1,4 +1,4 @@
-name: Core and offline preview
+name: Core, macOS probe and offline preview
 on:
   push:
     branches: [main]
@@ -24,6 +24,18 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
       - run: cargo run --locked -- firefox linux Ctrl+T
+      - name: Check four Mac reference profiles
+        run: |
+          cargo run --locked -- telegram mac Cmd+K
+          cargo run --locked -- figma mac Shift+1
+          cargo run --locked -- vscode mac Shift+Cmd+P
+          cargo run --locked -- codex mac Cmd+N
+      - name: Build native menu probe and test without desktop permissions
+        if: runner.os == 'macOS'
+        run: |
+          bash -n scripts/verify-macos.sh
+          cargo build --release --locked -p hintleaf-macos-probe
+          ./scripts/verify-macos.sh --self-test
       - if: runner.os == 'Linux'
         run: |
           rustup target add wasm32-unknown-unknown
